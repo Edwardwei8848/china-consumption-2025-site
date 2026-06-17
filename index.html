@@ -1,0 +1,1957 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中国人把钱花到哪里去了 | 2025年居民消费支出全景解读</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%2300f0ff'/%3E%3Cstop offset='1' stop-color='%23ff6b35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='28' fill='%230a0e27'/%3E%3Cpath d='M32 8a24 24 0 1 1-21 35.6L32 32z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/extension/dataTool.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0e27;
+      --panel: rgba(15, 24, 58, 0.62);
+      --panel-strong: rgba(11, 17, 42, 0.82);
+      --line: rgba(255, 255, 255, 0.14);
+      --muted: rgba(228, 240, 255, 0.68);
+      --text: #f4f9ff;
+      --cyan: #00f0ff;
+      --orange: #ff6b35;
+      --green: #3df6a3;
+      --radius: 18px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(0, 240, 255, 0.18), transparent 28rem),
+        radial-gradient(circle at 82% 18%, rgba(255, 107, 53, 0.13), transparent 24rem),
+        linear-gradient(180deg, #070a1d 0%, var(--bg) 42%, #050816 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0.2));
+    }
+
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.58;
+    }
+
+    a { color: inherit; }
+    .shell {
+      width: min(1320px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      width: min(1050px, calc(100% - 28px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 12px 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(7, 12, 32, 0.68);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: conic-gradient(from 120deg, var(--cyan), var(--orange), #8b5cf6, var(--cyan));
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.42);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .nav-links a,
+    .view-btn,
+    .ghost-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(244,249,255,0.72);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 13px;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform .22s ease, color .22s ease, border-color .22s ease, background .22s ease;
+    }
+
+    .nav-links a:hover,
+    .view-btn:hover,
+    .ghost-btn:hover {
+      color: #fff;
+      border-color: rgba(0,240,255,0.34);
+      background: rgba(0,240,255,0.08);
+      transform: translateY(-1px);
+    }
+
+    .view-switch {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .view-btn.active {
+      color: #06101f;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--cyan), #8ef8ff);
+      box-shadow: 0 0 24px rgba(0,240,255,0.34);
+    }
+
+    section {
+      position: relative;
+      padding: 98px 0;
+    }
+
+    .hero {
+      min-height: 100dvh;
+      display: grid;
+      align-items: center;
+      padding-top: 120px;
+      padding-bottom: 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr);
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--cyan);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+      box-shadow: 0 0 16px var(--cyan);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 24px;
+      max-width: 850px;
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    h1 .glow,
+    h2 .glow {
+      color: var(--cyan);
+      text-shadow: 0 0 24px rgba(0,240,255,0.46);
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.6vw, 21px);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #071226;
+      font-weight: 700;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--cyan), #b5fbff);
+      box-shadow: 0 0 28px rgba(0,240,255,0.34), inset 0 1px 0 rgba(255,255,255,0.55);
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 0 42px rgba(0,240,255,0.48), inset 0 1px 0 rgba(255,255,255,0.7);
+    }
+
+    .ghost-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-color: rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06);
+      text-decoration: none;
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 560px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,0.13), rgba(255,255,255,0.035));
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -80px -40px auto auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,240,255,0.24), transparent 66%);
+      filter: blur(8px);
+    }
+
+    .big-number {
+      position: relative;
+      display: grid;
+      gap: 8px;
+      padding: 20px;
+      border-radius: var(--radius);
+      background: rgba(3, 9, 28, 0.56);
+      border: 1px solid rgba(0,240,255,0.16);
+    }
+
+    .big-number .label,
+    .metric .label,
+    .stat .label {
+      color: rgba(244,249,255,0.62);
+      font-size: 13px;
+    }
+
+    .big-number strong {
+      font-size: clamp(42px, 5.6vw, 76px);
+      line-height: 1;
+      color: var(--cyan);
+      text-shadow: 0 0 28px rgba(0,240,255,0.42);
+    }
+
+    .hero-metrics {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .metric,
+    .stat,
+    .glass {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      backdrop-filter: blur(16px) saturate(140%);
+      box-shadow: 0 18px 60px rgba(0,0,0,0.22);
+    }
+
+    .metric {
+      padding: 16px;
+      min-height: 110px;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+    }
+
+    .metric .delta {
+      margin-top: 8px;
+      color: var(--green);
+      font-size: 13px;
+    }
+
+    .flow-lines {
+      position: absolute;
+      inset: auto 0 0;
+      height: 210px;
+      opacity: .75;
+      background:
+        linear-gradient(115deg, transparent 12%, rgba(0,240,255,.34) 13%, transparent 14%),
+        linear-gradient(72deg, transparent 26%, rgba(255,107,53,.32) 27%, transparent 28%),
+        linear-gradient(138deg, transparent 42%, rgba(61,246,163,.24) 43%, transparent 44%);
+      background-size: 180% 180%;
+      animation: flow 8s linear infinite;
+    }
+
+    @keyframes flow {
+      from { background-position: 0% 0%; }
+      to { background-position: 180% 120%; }
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      max-width: 820px;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      margin-bottom: 0;
+      font-size: clamp(30px, 4vw, 58px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+    .grid.equal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .panel {
+      position: relative;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,255,255,0.10), rgba(255,255,255,0.035));
+      backdrop-filter: blur(18px) saturate(135%);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .panel.compact { padding: 16px; }
+
+    .panel-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .panel-title p {
+      margin: 4px 0 0;
+      color: rgba(244,249,255,0.58);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,240,255,0.22);
+      background: rgba(0,240,255,0.08);
+      color: var(--cyan);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .chart {
+      width: 100%;
+      height: 420px;
+      min-height: 320px;
+    }
+
+    #sankeyChart { height: 520px; }
+    #areaChart { height: 520px; }
+    #parallelChart { height: 540px; }
+    #bubbleChart { height: 460px; }
+    #pie3d {
+      height: 660px;
+      width: 100%;
+      touch-action: none;
+      cursor: grab;
+      border-radius: calc(var(--radius) - 4px);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(0,240,255,0.18), transparent 34%),
+        linear-gradient(180deg, rgba(20,68,210,0.23), rgba(7,12,32,0.26));
+    }
+    #pie3d:active { cursor: grabbing; }
+
+    .viz-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - 2px);
+    }
+
+    .viz-stage::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      pointer-events: none;
+      border-radius: calc(var(--radius) - 4px);
+      border: 1px solid rgba(0,240,255,0.16);
+      box-shadow: inset 0 0 44px rgba(0,240,255,0.08);
+      z-index: 2;
+    }
+
+    .pie-hud {
+      position: absolute;
+      left: 20px;
+      right: 20px;
+      bottom: 18px;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: minmax(260px, .72fr) minmax(0, 1.55fr);
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .pie-readout,
+    .pie-controls {
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius);
+      background: rgba(4, 9, 27, 0.68);
+      backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 16px 44px rgba(0,0,0,0.28);
+      pointer-events: auto;
+    }
+
+    .pie-readout {
+      padding: 12px 16px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pie-readout .tiny {
+      color: rgba(244,249,255,0.58);
+      font-size: 12px;
+    }
+
+    .pie-readout strong {
+      font-size: 21px;
+      color: var(--cyan);
+    }
+
+    .pie-readout span:last-child {
+      color: rgba(244,249,255,0.68);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .pie-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    .mini-btn {
+      border: 1px solid rgba(0,240,255,0.24);
+      border-radius: 999px;
+      background: rgba(0,240,255,0.08);
+      color: rgba(244,249,255,0.86);
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 12px;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .mini-btn:hover,
+    .mini-btn.active {
+      transform: translateY(-1px);
+      color: #06101f;
+      background: linear-gradient(135deg, var(--cyan), #b5fbff);
+      box-shadow: 0 0 22px rgba(0,240,255,0.34);
+    }
+
+    .data-lens {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .orbit-panel {
+      position: relative;
+      min-height: 330px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 68% 50%, rgba(0,240,255,0.14), transparent 28%),
+        rgba(255,255,255,0.045);
+      overflow: hidden;
+    }
+
+    .orbit-panel::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      right: 58px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-left-color: rgba(0,240,255,0.55);
+      border-bottom-color: rgba(255,107,53,0.36);
+      box-shadow: 0 0 44px rgba(0,240,255,0.12);
+    }
+
+    .orbit-copy {
+      position: absolute;
+      left: 18px;
+      top: 22px;
+      width: min(280px, 44%);
+      z-index: 2;
+    }
+
+    .orbit-copy h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .orbit-copy p {
+      margin: 0;
+      color: rgba(244,249,255,0.62);
+      line-height: 1.65;
+      font-size: 13px;
+    }
+
+    .orbit-node {
+      position: absolute;
+      right: var(--x);
+      top: var(--y);
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 0;
+      background: transparent;
+      color: rgba(244,249,255,0.68);
+      cursor: pointer;
+      transform: translate(50%, -50%);
+      transition: transform .24s ease, color .24s ease, opacity .24s ease;
+    }
+
+    .orbit-node::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cat-color);
+      box-shadow: 0 0 18px var(--cat-color);
+    }
+
+    .orbit-node span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4,9,27,0.62);
+      backdrop-filter: blur(14px);
+      white-space: nowrap;
+      font-size: 12px;
+    }
+
+    .orbit-node:hover,
+    .orbit-node.active {
+      color: #fff;
+      transform: translate(50%, -50%) scale(1.08);
+    }
+
+    .lens-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.045);
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .lens-card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .lens-metric {
+      position: relative;
+      min-height: 112px;
+      padding: 12px;
+      border-radius: calc(var(--radius) - 4px);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4,9,27,0.5);
+    }
+
+    .lens-metric .label {
+      color: rgba(244,249,255,0.55);
+      font-size: 12px;
+    }
+
+    .lens-metric strong {
+      display: block;
+      margin: 8px 0 4px;
+      color: #fff;
+      font-size: 22px;
+    }
+
+    .lens-metric small {
+      color: rgba(244,249,255,0.62);
+      line-height: 1.45;
+    }
+
+    .rank-bars {
+      display: grid;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .rank-row {
+      display: grid;
+      grid-template-columns: 94px minmax(0, 1fr) 76px;
+      gap: 10px;
+      align-items: center;
+      color: rgba(244,249,255,0.68);
+      font-size: 12px;
+    }
+
+    .rank-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    .rank-fill {
+      height: 100%;
+      width: var(--w);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cat-color), rgba(255,255,255,0.72));
+      box-shadow: 0 0 18px var(--cat-color);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      min-height: 122px;
+    }
+
+    .stat strong {
+      display: block;
+      margin: 8px 0 6px;
+      font-size: 30px;
+      color: #fff;
+    }
+
+    .stat span:last-child {
+      display: block;
+      color: rgba(244,249,255,0.58);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .category {
+      position: relative;
+      min-height: 122px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,0.055);
+      cursor: pointer;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+      overflow: hidden;
+    }
+
+    .category::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 4px;
+      background: var(--cat-color);
+      opacity: .75;
+    }
+
+    .category:hover,
+    .category.active {
+      transform: translateY(-3px) scale(1.01);
+      border-color: var(--cat-color);
+      background: color-mix(in srgb, var(--cat-color) 16%, rgba(255,255,255,0.055));
+      box-shadow: 0 0 24px color-mix(in srgb, var(--cat-color) 36%, transparent);
+    }
+
+    .category .name { font-size: 14px; color: rgba(244,249,255,0.78); }
+    .category strong { display: block; margin: 8px 0 6px; font-size: 25px; }
+    .category .meta { color: rgba(244,249,255,0.56); font-size: 12px; line-height: 1.5; }
+
+    .story-rail {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .steps {
+      position: sticky;
+      top: 102px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.11);
+      background: rgba(255,255,255,0.045);
+      color: rgba(244,249,255,0.64);
+      cursor: pointer;
+      transition: border-color .22s ease, background .22s ease, color .22s ease, transform .22s ease;
+    }
+
+    .step.active {
+      color: #fff;
+      border-color: rgba(0,240,255,0.36);
+      background: rgba(0,240,255,0.10);
+      transform: translateX(4px);
+    }
+
+    .step strong { display: block; margin-bottom: 5px; }
+    .step span { font-size: 13px; line-height: 1.5; }
+
+    .insight-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .insight {
+      padding: 16px;
+      border-left: 3px solid var(--cyan);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      background: rgba(0,240,255,0.07);
+      color: rgba(244,249,255,0.78);
+      line-height: 1.7;
+    }
+
+    .summary {
+      padding: 56px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,240,255,0.22);
+      background:
+        linear-gradient(140deg, rgba(0,240,255,0.16), rgba(255,107,53,0.08)),
+        rgba(255,255,255,0.055);
+      box-shadow: var(--shadow);
+    }
+
+    .summary h2 { max-width: 980px; }
+    .summary p {
+      max-width: 900px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .footer {
+      padding: 28px 0 46px;
+      color: rgba(244,249,255,0.56);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .pulse {
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { filter: drop-shadow(0 0 0 rgba(0,240,255,0)); }
+      50% { filter: drop-shadow(0 0 20px rgba(0,240,255,0.45)); }
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .hero-grid,
+      .grid.two,
+      .grid.equal,
+      .story-rail {
+        grid-template-columns: 1fr;
+      }
+      .hero-card { min-height: 480px; }
+      .steps { position: relative; top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .data-lens,
+      .pie-hud {
+        grid-template-columns: 1fr;
+      }
+      .orbit-panel {
+        min-height: 300px;
+      }
+      .orbit-copy {
+        width: 52%;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 26px, 1320px); }
+      section { padding: 72px 0; }
+      .hero { padding-top: 104px; }
+      .nav { top: 10px; border-radius: 24px; align-items: flex-start; }
+      .brand span { display: none; }
+      .view-switch { width: 100%; justify-content: space-between; }
+      .view-btn { flex: 1; padding-inline: 8px; }
+      .hero-metrics,
+      .stats-row,
+      .category-grid,
+      .grid.three,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+      .chart, #sankeyChart, #areaChart, #parallelChart, #bubbleChart, #pie3d { height: 390px; }
+      .panel { padding: 16px; }
+      .summary { padding: 28px; }
+      .data-lens {
+        grid-template-columns: 1fr;
+      }
+      .orbit-panel {
+        min-height: 360px;
+      }
+      .orbit-panel::before {
+        right: -48px;
+        width: 280px;
+        height: 280px;
+      }
+      .orbit-copy {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        padding: 16px;
+      }
+      .orbit-node {
+        right: calc(var(--x) - 42px);
+      }
+      .lens-grid {
+        grid-template-columns: 1fr;
+      }
+      .rank-row {
+        grid-template-columns: 82px minmax(0, 1fr) 62px;
+      }
+      .pie-hud {
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+      }
+      .pie-controls {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <nav class="nav" aria-label="页面导航">
+    <div class="brand"><span class="brand-mark"></span><span>2025 居民收支可视化</span></div>
+    <div class="nav-links">
+      <a href="#income">收入</a>
+      <a href="#spending">支出</a>
+      <a href="#drill">八类拆解</a>
+      <a href="#urban">城乡</a>
+      <a href="#growth">增长</a>
+    </div>
+    <div class="view-switch" aria-label="切换观察视角">
+      <button class="view-btn active" data-view="national">全国</button>
+      <button class="view-btn" data-view="urban">城镇</button>
+      <button class="view-btn" data-view="rural">农村</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="cover">
+      <div class="shell hero-grid">
+        <div>
+          <p class="eyebrow">国家统计局 2025 年居民收入和消费支出数据</p>
+          <h1>中国人把钱<span class="glow">花到哪里</span>去了</h1>
+          <p class="hero-copy">从收入来源进入消费去向，在八大类支出、城乡双轨结构与增长赛道之间穿梭。点击类别可让整页同步高亮，拖拽右侧 3D 饼图可从不同角度审视消费构成。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#income">开始探索</a>
+            <a class="ghost-btn" href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noreferrer">查看数据来源</a>
+          </div>
+        </div>
+        <div class="hero-card reveal">
+          <div class="big-number pulse">
+            <span class="label">全国居民人均可支配收入</span>
+            <strong><span class="count" data-target="43377">0</span> 元</strong>
+            <span class="label">同比名义增长 5.0%，中位数 36,231 元</span>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="label">人均消费支出</span>
+              <strong><span class="count" data-target="29476">0</span></strong>
+              <div class="delta">同比 +4.4%</div>
+            </div>
+            <div class="metric">
+              <span class="label">食品烟酒占比</span>
+              <strong>29.3%</strong>
+              <div class="delta" style="color:var(--orange)">第一大支出</div>
+            </div>
+            <div class="metric">
+              <span class="label">增长最快类别</span>
+              <strong>11.2%</strong>
+              <div class="delta">其他用品及服务</div>
+            </div>
+            <div class="metric">
+              <span class="label">收入工资占比</span>
+              <strong>56.6%</strong>
+              <div class="delta">主导来源</div>
+            </div>
+          </div>
+          <div class="flow-lines"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="income">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>中国人一年<span class="glow">赚多少钱</span></h2>
+          <p>2025 年全国居民人均可支配收入 43,377 元，工资性收入贡献 56.6%。平均数与中位数之间的距离提示我们，整体水平并不等同于多数人的体感收入。</p>
+        </div>
+        <div class="grid two">
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>收入结构</h3>
+                <p>工资性收入仍是主轴，财产净收入占比最低。</p>
+              </div>
+              <span class="chip">hover 查看占比</span>
+            </div>
+            <div id="incomeChart" class="chart"></div>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>平均数与中位数</h3>
+                <p>中位数为平均数的 83.5%，多数人的收入感受更接近中位线。</p>
+              </div>
+              <span class="chip">count-up</span>
+            </div>
+            <div class="stats-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+              <div class="stat"><span class="label">全国平均数</span><strong><span class="count" data-target="43377">0</span></strong><span>人均可支配收入，元</span></div>
+              <div class="stat"><span class="label">全国中位数</span><strong><span class="count" data-target="36231">0</span></strong><span>低于平均线 7,146 元</span></div>
+              <div class="stat"><span class="label">城镇中位数</span><strong><span class="count" data-target="51115">0</span></strong><span>为城镇平均数的 90.5%</span></div>
+              <div class="stat"><span class="label">农村中位数</span><strong><span class="count" data-target="20711">0</span></strong><span>为农村平均数的 84.7%</span></div>
+            </div>
+            <div class="insight-list" style="margin-top:16px">
+              <div class="insight">工资性收入 24,555 元，增长 5.3%，是收入盘子的稳定底座。</div>
+              <div class="insight">财产净收入 3,490 元，增长 1.6%，占比仅 8.0%，增长明显偏慢。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="spending">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>钱从收入端流向<span class="glow">消费宇宙</span></h2>
+          <p>动态桑基图把四类收入来源与八类消费去向连接起来。流向为叙事化分配，用官方金额与占比约束整体规模，帮助理解“收入结构”和“消费结构”的相对权重。</p>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-title">
+            <div>
+              <h3>收入来源到消费去向</h3>
+              <p>悬停流线查看金额，切换全国、城镇、农村可更新消费端规模。</p>
+            </div>
+            <span class="chip" id="viewLabel">全国视角</span>
+          </div>
+          <div id="sankeyChart"></div>
+        </div>
+        <div class="stats-row reveal">
+          <div class="stat"><span class="label">消费率</span><strong id="spendRate">68.0%</strong><span>人均消费支出 / 人均可支配收入</span></div>
+          <div class="stat"><span class="label">最大支出</span><strong id="topSpend">食品烟酒</strong><span id="topSpendMeta">8,631 元，占 29.3%</span></div>
+          <div class="stat"><span class="label">最快增长</span><strong id="fastGrow">其他用品及服务</strong><span id="fastGrowMeta">同比 +11.2%</span></div>
+          <div class="stat"><span class="label">城乡支出差</span><strong>15,610</strong><span>城镇人均消费支出比农村高，元</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="drill">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>八大类消费<span class="glow">逐层下钻</span></h2>
+          <p>环形图展示当前视角下的消费占比，点击任一扇区会全页面高亮同一类别，并在下方卡片同步更新金额、占比和增速。</p>
+        </div>
+        <div class="grid two">
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>可交互环形图</h3>
+                <p>点击类别后，全站图表联动高亮。</p>
+              </div>
+              <button class="ghost-btn" id="clearCategory">清除高亮</button>
+            </div>
+            <div id="donutChart" class="chart"></div>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>类别雷达卡片</h3>
+                <p id="selectedNarrative">当前高亮：全部类别。食品烟酒占比最高，教育文化娱乐与交通通信是更快的增长赛道。</p>
+              </div>
+              <span class="chip">筛选联动</span>
+            </div>
+            <div class="category-grid" id="categoryGrid"></div>
+            <div class="data-lens">
+              <div class="orbit-panel" id="categoryOrbit">
+                <div class="orbit-copy">
+                  <h3>消费轨道导航</h3>
+                  <p>每一个节点代表一类消费。点击节点后，环形图、桑基图、气泡图、3D 饼图和下方明细会同时聚焦。</p>
+                </div>
+              </div>
+              <div class="lens-card">
+                <h3 id="lensTitle">全部类别总览</h3>
+                <p id="lensText" class="hero-copy" style="font-size:14px;line-height:1.65;margin-bottom:0">选择一个类别后，这里会同步显示全国、城镇、农村三组官方金额、占比与同比增速。</p>
+                <div class="lens-grid" id="lensGrid"></div>
+                <div class="rank-bars" id="rankBars"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="urban">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>城镇 vs 农村，消费结构<span class="glow">差异有多大</span></h2>
+          <p>平行坐标把八类消费放在同一坐标系中比较。城镇绝对金额全面更高，农村在部分类别的同比增速更活跃。</p>
+        </div>
+        <div class="grid equal">
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>城乡对比平行坐标</h3>
+                <p>每条线代表城镇或农村在八大类上的支出金额。</p>
+              </div>
+              <span class="chip">金额对比</span>
+            </div>
+            <div id="parallelChart"></div>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>城乡双柱对比</h3>
+                <p>点击柱形同样会联动高亮类别。</p>
+              </div>
+              <span class="chip">双轨结构</span>
+            </div>
+            <div id="urbanBarChart" class="chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="growth">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>增长赛道：占比最大与<span class="glow">增长最快</span></h2>
+          <p>气泡图用“金额 × 增长率”划分四象限。食品烟酒和居住是大盘支出，教育文化娱乐、交通通信与其他用品及服务体现更强增长动能。</p>
+        </div>
+        <div class="grid equal">
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>金额 × 增长率四象限</h3>
+                <p>横轴为人均金额，纵轴为同比增长，气泡大小为占比。</p>
+              </div>
+              <span class="chip">hover 精确值</span>
+            </div>
+            <div id="bubbleChart"></div>
+          </div>
+          <div class="panel reveal">
+            <div class="panel-title">
+              <div>
+                <h3>滚动触发堆叠面积图</h3>
+                <p>2024 为按 2025 同比增速反推的基期，用于展示结构变化方向。</p>
+              </div>
+              <span class="chip">scrollytelling</span>
+            </div>
+            <div id="areaChart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="three">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>拖拽旋转，换一个角度看<span class="glow">消费构成</span></h2>
+          <p>3D 饼图将八大类支出编码为扇形角度与高度。拖拽可旋转，滚轮可缩放，点击类别卡片会同步增强对应扇区亮度。</p>
+        </div>
+        <div class="panel reveal">
+          <div class="panel-title">
+            <div>
+              <h3>3D 旋转饼图</h3>
+              <p>支持鼠标拖拽和滚轮缩放，移动端可触摸拖动。</p>
+            </div>
+            <span class="chip">Three.js</span>
+          </div>
+          <div class="viz-stage">
+            <div id="pie3d" aria-label="3D消费构成图"></div>
+            <div class="pie-hud">
+              <div class="pie-readout">
+                <span class="tiny">当前 3D 聚焦</span>
+                <strong id="pieReadoutTitle">全部类别</strong>
+                <span id="pieReadoutText">拖拽旋转，滚轮缩放。点击任意扇区可联动全页面高亮。</span>
+              </div>
+              <div class="pie-controls">
+                <button class="mini-btn active" id="autoRotateBtn">自动旋转</button>
+                <button class="mini-btn" id="explodeBtn">爆炸展开</button>
+                <button class="mini-btn" id="resetCameraBtn">重置视角</button>
+                <button class="mini-btn" id="focusTopBtn">聚焦最大项</button>
+                <button class="mini-btn" id="focusFastBtn">聚焦最快增长</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="shell">
+        <div class="summary reveal">
+          <p class="eyebrow">最终读数</p>
+          <h2>2025 年居民消费呈现“刚性大盘稳定，服务与出行增长更快”的结构。</h2>
+          <p>食品烟酒仍以 29.3% 占据最大支出，但同比增长只有 2.6%。教育文化娱乐增长 9.4%，交通通信增长 8.3%，其他用品及服务增长 11.2%，显示消费升级与流动性需求仍在释放。城乡之间，城镇消费总量更高，农村增速更快，双轨结构正在以不同节奏前进。</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#cover">回到顶部</a>
+            <a class="ghost-btn" href="https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962321.html" target="_blank" rel="noreferrer">国家统计局原文</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      数据来源：国家统计局《2025年居民收入和消费支出情况》，发布时间 2026-01-19。堆叠面积图中的 2024 年值按官方 2025 年同比名义增速反推，仅用于趋势叙事对比。桑基图收入到消费的内部流向为按消费结构分摊的可视化表达，不代表逐项资金追踪调查。
+    </div>
+  </footer>
+
+  <script>
+    const palette = ["#00f0ff", "#ff6b35", "#7c5cff", "#3df6a3", "#ffd166", "#ff4fa3", "#4dabff", "#c3ff3d"];
+    const categories = [
+      { name: "食品烟酒", key: "food", color: palette[0] },
+      { name: "衣着", key: "clothing", color: palette[1] },
+      { name: "居住", key: "housing", color: palette[2] },
+      { name: "生活用品及服务", key: "daily", color: palette[3] },
+      { name: "交通通信", key: "transport", color: palette[4] },
+      { name: "教育文化娱乐", key: "education", color: palette[5] },
+      { name: "医疗保健", key: "medical", color: palette[6] },
+      { name: "其他用品及服务", key: "other", color: palette[7] }
+    ];
+    const data = {
+      national: {
+        label: "全国",
+        income: 43377,
+        incomeGrowth: 5.0,
+        median: 36231,
+        spending: 29476,
+        spendingGrowth: 4.4,
+        incomeSources: [
+          { name: "工资性收入", value: 24555, growth: 5.3, share: 56.6 },
+          { name: "经营净收入", value: 7252, growth: 5.0, share: 16.7 },
+          { name: "财产净收入", value: 3490, growth: 1.6, share: 8.0 },
+          { name: "转移净收入", value: 8080, growth: 5.7, share: 18.6 }
+        ],
+        consumption: [
+          { key: "food", name: "食品烟酒", value: 8631, growth: 2.6, share: 29.3 },
+          { key: "clothing", name: "衣着", value: 1554, growth: 2.2, share: 5.3 },
+          { key: "housing", name: "居住", value: 6397, growth: 2.1, share: 21.7 },
+          { key: "daily", name: "生活用品及服务", value: 1667, growth: 7.7, share: 5.7 },
+          { key: "transport", name: "交通通信", value: 4306, growth: 8.3, share: 14.6 },
+          { key: "education", name: "教育文化娱乐", value: 3489, growth: 9.4, share: 11.8 },
+          { key: "medical", name: "医疗保健", value: 2573, growth: 1.0, share: 8.7 },
+          { key: "other", name: "其他用品及服务", value: 859, growth: 11.2, share: 2.9 }
+        ]
+      },
+      urban: {
+        label: "城镇",
+        income: 56502,
+        incomeGrowth: 4.3,
+        median: 51115,
+        spending: 35869,
+        spendingGrowth: 3.8,
+        incomeSources: [
+          { name: "工资性收入", value: 34373, growth: 4.5, share: 60.8 },
+          { name: "经营净收入", value: 6592, growth: 5.6, share: 11.7 },
+          { name: "财产净收入", value: 5481, growth: 0.5, share: 9.7 },
+          { name: "转移净收入", value: 10056, growth: 4.9, share: 17.8 }
+        ],
+        consumption: [
+          { key: "food", name: "食品烟酒", value: 10155, growth: 2.0, share: 28.3 },
+          { key: "clothing", name: "衣着", value: 1941, growth: 1.5, share: 5.4 },
+          { key: "housing", name: "居住", value: 8095, growth: 1.1, share: 22.6 },
+          { key: "daily", name: "生活用品及服务", value: 2033, growth: 6.8, share: 5.7 },
+          { key: "transport", name: "交通通信", value: 5251, growth: 7.7, share: 14.6 },
+          { key: "education", name: "教育文化娱乐", value: 4298, growth: 9.4, share: 12.0 },
+          { key: "medical", name: "医疗保健", value: 2932, growth: 0.2, share: 8.2 },
+          { key: "other", name: "其他用品及服务", value: 1164, growth: 11.1, share: 3.2 }
+        ]
+      },
+      rural: {
+        label: "农村",
+        income: 24456,
+        incomeGrowth: 5.8,
+        median: 20711,
+        spending: 20259,
+        spendingGrowth: 5.1,
+        incomeSources: [
+          { name: "工资性收入", value: 10402, growth: 6.1, share: 42.5 },
+          { name: "经营净收入", value: 8204, growth: 4.6, share: 33.5 },
+          { name: "财产净收入", value: 618, growth: 6.5, share: 2.5 },
+          { name: "转移净收入", value: 5232, growth: 6.9, share: 21.4 }
+        ],
+        consumption: [
+          { key: "food", name: "食品烟酒", value: 6434, growth: 3.3, share: 31.8 },
+          { key: "clothing", name: "衣着", value: 997, growth: 3.2, share: 4.9 },
+          { key: "housing", name: "居住", value: 3950, growth: 3.9, share: 19.5 },
+          { key: "daily", name: "生活用品及服务", value: 1140, growth: 9.2, share: 5.6 },
+          { key: "transport", name: "交通通信", value: 2944, growth: 8.9, share: 14.5 },
+          { key: "education", name: "教育文化娱乐", value: 2322, growth: 8.3, share: 11.5 },
+          { key: "medical", name: "医疗保健", value: 2053, growth: 2.0, share: 10.1 },
+          { key: "other", name: "其他用品及服务", value: 419, growth: 9.0, share: 2.1 }
+        ]
+      }
+    };
+
+    let currentView = "national";
+    let selectedKey = null;
+    let pieExploded = false;
+    let autoRotate = true;
+    const charts = {};
+    const fmt = n => Number(n).toLocaleString("zh-CN", { maximumFractionDigits: 0 });
+    const pct = n => `${Number(n).toFixed(1)}%`;
+    const byKey = (arr, key) => arr.find(d => d.key === key);
+    const withColor = item => ({ ...item, color: categories.find(c => c.key === item.key)?.color || "#00f0ff" });
+
+    function baseTextStyle() {
+      return { color: "rgba(244,249,255,.72)", fontFamily: "PingFang SC, Microsoft YaHei, sans-serif" };
+    }
+
+    function tooltip() {
+      return {
+        trigger: "item",
+        confine: true,
+        backgroundColor: "rgba(5,10,28,.92)",
+        borderColor: "rgba(0,240,255,.28)",
+        borderWidth: 1,
+        textStyle: { color: "#f4f9ff" },
+        extraCssText: "box-shadow:0 16px 40px rgba(0,0,0,.35);border-radius:12px;"
+      };
+    }
+
+    function initCharts() {
+      ["incomeChart", "sankeyChart", "donutChart", "parallelChart", "urbanBarChart", "bubbleChart", "areaChart"].forEach(id => {
+        charts[id] = echarts.init(document.getElementById(id), null, { renderer: "canvas" });
+      });
+      window.addEventListener("resize", () => {
+        Object.values(charts).forEach(chart => chart.resize());
+        resize3d();
+      });
+    }
+
+    function updateIncomeChart() {
+      const d = data[currentView];
+      charts.incomeChart.setOption({
+        color: ["#00f0ff", "#ff6b35", "#7c5cff", "#3df6a3"],
+        tooltip: { ...tooltip(), formatter: p => `${p.name}<br/>${fmt(p.value)} 元<br/>占收入 ${pct(p.data.share)}<br/>同比 +${pct(p.data.growth)}` },
+        series: [{
+          type: "pie",
+          radius: ["48%", "76%"],
+          center: ["50%", "52%"],
+          avoidLabelOverlap: true,
+          itemStyle: { borderColor: "#0a0e27", borderWidth: 3, borderRadius: 8 },
+          label: { color: "rgba(244,249,255,.82)", formatter: "{b}\n{d}%" },
+          emphasis: { scale: true, scaleSize: 10 },
+          data: d.incomeSources
+        }],
+        graphic: [{
+          type: "text",
+          left: "center",
+          top: "45%",
+          style: { text: `${fmt(d.income)}元\n${d.label}收入`, fill: "#f4f9ff", fontSize: 24, fontWeight: 700, textAlign: "center" }
+        }]
+      }, true);
+    }
+
+    function updateSankey() {
+      const d = data[currentView];
+      const consumption = d.consumption.map(withColor);
+      const nodes = [
+        ...d.incomeSources.map(s => ({ name: s.name, itemStyle: { color: "#00f0ff" } })),
+        { name: "可支配收入池", itemStyle: { color: "#ffffff" } },
+        ...consumption.map(c => ({ name: c.name, itemStyle: { color: c.color } }))
+      ];
+      const links = [];
+      d.incomeSources.forEach(s => links.push({ source: s.name, target: "可支配收入池", value: s.value }));
+      consumption.forEach(c => links.push({
+        source: "可支配收入池",
+        target: c.name,
+        value: c.value,
+        lineStyle: { color: c.color, opacity: selectedKey && selectedKey !== c.key ? 0.12 : 0.56 }
+      }));
+      charts.sankeyChart.setOption({
+        tooltip: { ...tooltip(), trigger: "item", formatter: p => p.dataType === "edge" ? `${p.data.source} → ${p.data.target}<br/>${fmt(p.value)} 元` : p.name },
+        series: [{
+          type: "sankey",
+          left: 16, right: 24, top: 22, bottom: 22,
+          nodeWidth: 16,
+          nodeGap: 13,
+          draggable: true,
+          emphasis: { focus: "adjacency" },
+          lineStyle: { curveness: .52, opacity: .28, color: "gradient" },
+          animationDuration: 1200,
+          animationEasing: "cubicOut",
+          animationDelay: idx => idx * 22,
+          label: { color: "rgba(244,249,255,.78)", fontSize: 12 },
+          data: nodes,
+          links
+        }]
+      }, true);
+      document.getElementById("viewLabel").textContent = `${d.label}视角`;
+    }
+
+    function updateDonut() {
+      const d = data[currentView].consumption.map(withColor);
+      charts.donutChart.setOption({
+        color: d.map(x => x.color),
+        tooltip: { ...tooltip(), formatter: p => `${p.name}<br/>${fmt(p.value)} 元<br/>占消费 ${pct(p.data.share)}<br/>同比 +${pct(p.data.growth)}` },
+        series: [{
+          type: "pie",
+          radius: ["42%", "74%"],
+          center: ["50%", "52%"],
+          selectedMode: "single",
+          itemStyle: { borderColor: "#0a0e27", borderWidth: 3, borderRadius: 9 },
+          label: { color: "rgba(244,249,255,.82)", formatter: "{b}\n{d}%" },
+          labelLine: { lineStyle: { color: "rgba(244,249,255,.28)" } },
+          emphasis: { scale: true, scaleSize: 12 },
+          data: d.map(x => ({
+            ...x,
+            selected: selectedKey === x.key,
+            itemStyle: {
+              color: x.color,
+              opacity: selectedKey && selectedKey !== x.key ? .22 : 1,
+              shadowBlur: selectedKey === x.key ? 26 : 8,
+              shadowColor: x.color
+            }
+          }))
+        }]
+      }, true);
+      charts.donutChart.off("click");
+      charts.donutChart.on("click", p => selectCategory(p.data.key));
+    }
+
+    function updateCategoryGrid() {
+      const d = data[currentView].consumption.map(withColor);
+      const grid = document.getElementById("categoryGrid");
+      grid.innerHTML = d.map(c => `
+        <button class="category ${selectedKey === c.key ? "active" : ""}" style="--cat-color:${c.color}" data-key="${c.key}">
+          <span class="name">${c.name}</span>
+          <strong>${fmt(c.value)} 元</strong>
+          <span class="meta">占比 ${pct(c.share)} · 同比 +${pct(c.growth)}</span>
+        </button>
+      `).join("");
+      grid.querySelectorAll(".category").forEach(btn => btn.addEventListener("click", () => selectCategory(btn.dataset.key)));
+      const selected = selectedKey ? byKey(d, selectedKey) : null;
+      document.getElementById("selectedNarrative").textContent = selected
+        ? `当前高亮：${selected.name}。${data[currentView].label}人均支出 ${fmt(selected.value)} 元，占消费 ${pct(selected.share)}，同比增长 ${pct(selected.growth)}。`
+        : "当前高亮：全部类别。食品烟酒占比最高，教育文化娱乐与交通通信是更快的增长赛道。";
+      updateCategoryOrbit();
+      updateDataLens();
+    }
+
+    function updateCategoryOrbit() {
+      const orbit = document.getElementById("categoryOrbit");
+      if (!orbit) return;
+      orbit.querySelectorAll(".orbit-node").forEach(n => n.remove());
+      const positions = [
+        [78, 18], [44, 24], [25, 38], [18, 56],
+        [28, 74], [52, 82], [78, 73], [94, 52]
+      ];
+      const d = data[currentView].consumption.map(withColor);
+      d.forEach((c, i) => {
+        const node = document.createElement("button");
+        node.className = `orbit-node ${selectedKey === c.key ? "active" : ""}`;
+        node.style.setProperty("--x", `${positions[i][0]}px`);
+        node.style.setProperty("--y", `${positions[i][1]}%`);
+        node.style.setProperty("--cat-color", c.color);
+        node.dataset.key = c.key;
+        node.innerHTML = `<span>${c.name} ${pct(c.share)}</span>`;
+        node.addEventListener("click", () => selectCategory(c.key));
+        orbit.appendChild(node);
+      });
+    }
+
+    function updateDataLens() {
+      const allViews = ["national", "urban", "rural"];
+      const source = selectedKey
+        ? allViews.map(v => ({ view: data[v].label, ...withColor(byKey(data[v].consumption, selectedKey)) }))
+        : allViews.map(v => {
+            const top = data[v].consumption.slice().sort((a,b) => b.value - a.value)[0];
+            return { view: data[v].label, ...withColor(top) };
+          });
+      const active = selectedKey ? withColor(byKey(data[currentView].consumption, selectedKey)) : null;
+      document.getElementById("lensTitle").textContent = active ? `${active.name} 数据透镜` : "最大支出透镜";
+      document.getElementById("lensText").textContent = active
+        ? `${active.name}在${data[currentView].label}视角下为 ${fmt(active.value)} 元，占消费 ${pct(active.share)}，同比增长 ${pct(active.growth)}。下方三列为全国、城镇、农村同一类别对照。`
+        : "未选择类别时，下方展示全国、城镇、农村各自的最大支出项，帮助快速识别结构重心。";
+      document.getElementById("lensGrid").innerHTML = source.map(item => `
+        <div class="lens-metric" style="--cat-color:${item.color}">
+          <span class="label">${item.view} · ${item.name}</span>
+          <strong>${fmt(item.value)} 元</strong>
+          <small>占比 ${pct(item.share)} · 同比 +${pct(item.growth)}</small>
+        </div>
+      `).join("");
+      const current = data[currentView].consumption.map(withColor).slice().sort((a,b) => b.value - a.value);
+      const max = current[0].value;
+      document.getElementById("rankBars").innerHTML = current.map(c => `
+        <div class="rank-row">
+          <span>${c.name}</span>
+          <span class="rank-track"><span class="rank-fill" style="--cat-color:${c.color};--w:${(c.value / max * 100).toFixed(1)}%"></span></span>
+          <span>${fmt(c.value)}元</span>
+        </div>
+      `).join("");
+    }
+
+    function updateParallel() {
+      const dims = categories.map((c, i) => ({ dim: i, name: c.name }));
+      charts.parallelChart.setOption({
+        color: ["#00f0ff", "#ff6b35"],
+        tooltip: tooltip(),
+        parallelAxis: dims.map((dim, i) => ({
+          ...dim,
+          type: "value",
+          max: Math.max(data.urban.consumption[i].value, data.rural.consumption[i].value) * 1.18,
+          axisLabel: { color: "rgba(244,249,255,.62)" },
+          axisLine: { lineStyle: { color: "rgba(255,255,255,.18)" } },
+          splitLine: { lineStyle: { color: "rgba(255,255,255,.08)" } }
+        })),
+        parallel: { left: 54, right: 38, top: 70, bottom: 42, parallelAxisDefault: { nameTextStyle: { color: "rgba(244,249,255,.78)" } } },
+        legend: { top: 12, textStyle: baseTextStyle() },
+        series: [
+          { name: "城镇", type: "parallel", lineStyle: { width: 4, opacity: selectedKey ? .55 : .9 }, data: [data.urban.consumption.map(c => c.value)] },
+          { name: "农村", type: "parallel", lineStyle: { width: 4, opacity: selectedKey ? .55 : .9 }, data: [data.rural.consumption.map(c => c.value)] }
+        ]
+      }, true);
+    }
+
+    function updateUrbanBar() {
+      charts.urbanBarChart.setOption({
+        color: ["#00f0ff", "#ff6b35"],
+        tooltip: { ...tooltip(), trigger: "axis", axisPointer: { type: "shadow" } },
+        legend: { top: 4, textStyle: baseTextStyle() },
+        grid: { left: 48, right: 16, top: 60, bottom: 88 },
+        xAxis: {
+          type: "category",
+          data: categories.map(c => c.name),
+          axisLabel: { color: "rgba(244,249,255,.7)", rotate: 38, interval: 0 },
+          axisLine: { lineStyle: { color: "rgba(255,255,255,.18)" } }
+        },
+        yAxis: {
+          type: "value",
+          axisLabel: { color: "rgba(244,249,255,.62)" },
+          splitLine: { lineStyle: { color: "rgba(255,255,255,.08)" } }
+        },
+        series: [
+          { name: "城镇", type: "bar", barMaxWidth: 18, data: data.urban.consumption.map(c => ({ value: c.value, itemStyle: { opacity: selectedKey && selectedKey !== c.key ? .22 : 1 } })) },
+          { name: "农村", type: "bar", barMaxWidth: 18, data: data.rural.consumption.map(c => ({ value: c.value, itemStyle: { opacity: selectedKey && selectedKey !== c.key ? .22 : 1 } })) }
+        ]
+      }, true);
+      charts.urbanBarChart.off("click");
+      charts.urbanBarChart.on("click", p => selectCategory(categories[p.dataIndex].key));
+    }
+
+    function updateBubble() {
+      const d = data[currentView].consumption.map(withColor);
+      charts.bubbleChart.setOption({
+        tooltip: { ...tooltip(), formatter: p => `${p.data[3]}<br/>金额 ${fmt(p.data[0])} 元<br/>同比 +${pct(p.data[1])}<br/>占比 ${pct(p.data[2])}` },
+        grid: { left: 50, right: 24, top: 32, bottom: 52 },
+        xAxis: {
+          name: "金额 元",
+          nameTextStyle: baseTextStyle(),
+          axisLabel: { color: "rgba(244,249,255,.62)" },
+          splitLine: { lineStyle: { color: "rgba(255,255,255,.08)" } }
+        },
+        yAxis: {
+          name: "同比增长 %",
+          nameTextStyle: baseTextStyle(),
+          axisLabel: { color: "rgba(244,249,255,.62)" },
+          splitLine: { lineStyle: { color: "rgba(255,255,255,.08)" } }
+        },
+        series: [{
+          type: "scatter",
+          symbolSize: val => Math.max(18, val[2] * 2.6),
+          label: { show: true, formatter: p => p.data[3], color: "#f4f9ff", position: "top", fontSize: 11 },
+          emphasis: { focus: "self", scale: true },
+          data: d.map(c => [c.value, c.growth, c.share, c.name, c.key]).map(row => ({
+            value: row,
+            itemStyle: { color: categories.find(c => c.key === row[4]).color, opacity: selectedKey && selectedKey !== row[4] ? .2 : .86 }
+          })),
+          markLine: {
+            silent: true,
+            symbol: "none",
+            lineStyle: { color: "rgba(255,255,255,.2)", type: "dashed" },
+            label: { color: "rgba(244,249,255,.62)" },
+            data: [{ xAxis: d.reduce((a,b) => a + b.value, 0) / d.length }, { yAxis: d.reduce((a,b) => a + b.growth, 0) / d.length }]
+          }
+        }]
+      }, true);
+      charts.bubbleChart.off("click");
+      charts.bubbleChart.on("click", p => selectCategory(p.data.value[4]));
+    }
+
+    function updateArea(animate = true) {
+      const d = data[currentView].consumption.map(withColor);
+      const years = ["2024反推", "2025"];
+      charts.areaChart.setOption({
+        color: d.map(x => x.color),
+        tooltip: { ...tooltip(), trigger: "axis", axisPointer: { type: "cross" } },
+        legend: { type: "scroll", top: 4, textStyle: baseTextStyle() },
+        grid: { left: 48, right: 24, top: 70, bottom: 42 },
+        xAxis: { type: "category", boundaryGap: false, data: years, axisLabel: { color: "rgba(244,249,255,.72)" } },
+        yAxis: { type: "value", axisLabel: { color: "rgba(244,249,255,.62)" }, splitLine: { lineStyle: { color: "rgba(255,255,255,.08)" } } },
+        series: d.map(c => ({
+          name: c.name,
+          type: "line",
+          stack: "total",
+          smooth: true,
+          areaStyle: { opacity: selectedKey && selectedKey !== c.key ? .06 : .42 },
+          lineStyle: { width: selectedKey === c.key ? 4 : 2, opacity: selectedKey && selectedKey !== c.key ? .18 : .95 },
+          symbolSize: selectedKey === c.key ? 9 : 5,
+          emphasis: { focus: "series" },
+          data: [Math.round(c.value / (1 + c.growth / 100)), c.value],
+          animationDuration: animate ? 1200 : 300
+        }))
+      }, true);
+    }
+
+    function updateStats() {
+      const d = data[currentView];
+      const top = d.consumption.slice().sort((a,b) => b.value - a.value)[0];
+      const fast = d.consumption.slice().sort((a,b) => b.growth - a.growth)[0];
+      document.getElementById("spendRate").textContent = pct(d.spending / d.income * 100);
+      document.getElementById("topSpend").textContent = top.name;
+      document.getElementById("topSpendMeta").textContent = `${fmt(top.value)} 元，占 ${pct(top.share)}`;
+      document.getElementById("fastGrow").textContent = fast.name;
+      document.getElementById("fastGrowMeta").textContent = `同比 +${pct(fast.growth)}`;
+    }
+
+    function updateAll() {
+      updateIncomeChart();
+      updateSankey();
+      updateDonut();
+      updateCategoryGrid();
+      updateParallel();
+      updateUrbanBar();
+      updateBubble();
+      updateArea(false);
+      updateStats();
+      update3dPie();
+    }
+
+    function selectCategory(key) {
+      selectedKey = selectedKey === key ? null : key;
+      updateAll();
+    }
+
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentView = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
+        updateAll();
+      });
+    });
+    document.getElementById("clearCategory").addEventListener("click", () => { selectedKey = null; updateAll(); });
+    document.getElementById("autoRotateBtn").addEventListener("click", e => {
+      autoRotate = !autoRotate;
+      e.currentTarget.classList.toggle("active", autoRotate);
+    });
+    document.getElementById("explodeBtn").addEventListener("click", e => {
+      pieExploded = !pieExploded;
+      e.currentTarget.classList.toggle("active", pieExploded);
+      update3dPie();
+    });
+    document.getElementById("resetCameraBtn").addEventListener("click", reset3dCamera);
+    document.getElementById("focusTopBtn").addEventListener("click", () => {
+      const top = data[currentView].consumption.slice().sort((a,b) => b.value - a.value)[0];
+      selectedKey = top.key;
+      updateAll();
+    });
+    document.getElementById("focusFastBtn").addEventListener("click", () => {
+      const fast = data[currentView].consumption.slice().sort((a,b) => b.growth - a.growth)[0];
+      selectedKey = fast.key;
+      updateAll();
+    });
+
+    function animateCounts() {
+      const els = document.querySelectorAll(".count");
+      const run = el => {
+        if (el.dataset.done) return;
+        el.dataset.done = "1";
+        const target = Number(el.dataset.target);
+        const start = performance.now();
+        const dur = 1200;
+        const tick = now => {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = fmt(Math.round(target * eased));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && run(e.target)), { threshold: .2 });
+      els.forEach(el => observer.observe(el));
+    }
+
+    function revealOnScroll() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            if (entry.target.querySelector("#areaChart")) updateArea(true);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    function setupStorySteps() {
+      const sections = [
+        ["income", "收入从哪来", "工资性收入占 56.6%，是收入结构的绝对主轴。"],
+        ["spending", "钱花向哪里", "人均消费支出 29,476 元，同比增长 4.4%。"],
+        ["drill", "八类拆解", "食品烟酒最大，教育文化娱乐增长更快。"],
+        ["urban", "城乡双轨", "城镇总量更高，农村消费增速更快。"],
+        ["growth", "增长赛道", "服务、出行和其他用品支出成为增长亮点。"]
+      ];
+      const container = document.createElement("section");
+      container.innerHTML = `
+        <div class="shell story-rail">
+          <div class="steps">${sections.map((s,i) => `<a class="step ${i===0 ? "active" : ""}" href="#${s[0]}" data-target="${s[0]}"><strong>${s[1]}</strong><span>${s[2]}</span></a>`).join("")}</div>
+          <div class="panel"><div class="panel-title"><div><h3>滚动叙事索引</h3><p>沿着收入、支出、拆解、城乡、增长的顺序阅读，也可以直接点击任一节点跳转。</p></div><span class="chip">scrollytelling</span></div><div class="insight-list"><div class="insight">1. 先看收入总盘子，再看消费率，理解“能花的钱”和“实际花的钱”。</div><div class="insight">2. 再进入八大类构成，识别占比最大、增长最快和城乡差异最大的类别。</div><div class="insight">3. 最后用四象限和 3D 构成图完成横向比较。</div></div></div>
+        </div>`;
+      document.querySelector("#income").before(container);
+      const steps = container.querySelectorAll(".step");
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            steps.forEach(s => s.classList.toggle("active", s.dataset.target === entry.target.id));
+          }
+        });
+      }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+      sections.forEach(s => obs.observe(document.getElementById(s[0])));
+    }
+
+    function particleBackground() {
+      const canvas = document.getElementById("particles");
+      const ctx = canvas.getContext("2d");
+      let w, h, dots;
+      function resize() {
+        w = canvas.width = window.innerWidth * devicePixelRatio;
+        h = canvas.height = window.innerHeight * devicePixelRatio;
+        dots = Array.from({ length: Math.min(120, Math.floor(window.innerWidth / 10)) }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          vx: (Math.random() - .5) * .22 * devicePixelRatio,
+          vy: (Math.random() - .5) * .22 * devicePixelRatio,
+          r: (Math.random() * 1.8 + .4) * devicePixelRatio
+        }));
+      }
+      function draw() {
+        ctx.clearRect(0,0,w,h);
+        ctx.fillStyle = "rgba(0,240,255,.55)";
+        dots.forEach(d => {
+          d.x += d.vx; d.y += d.vy;
+          if (d.x < 0 || d.x > w) d.vx *= -1;
+          if (d.y < 0 || d.y > h) d.vy *= -1;
+          ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      window.addEventListener("resize", resize);
+      resize(); draw();
+    }
+
+    let scene, camera, renderer, pieGroup, raycaster, pointer, pieTarget;
+    function init3dPie() {
+      const el = document.getElementById("pie3d");
+      scene = new THREE.Scene();
+      pieTarget = new THREE.Vector3(0, 0.92, 0);
+      camera = new THREE.PerspectiveCamera(32, el.clientWidth / el.clientHeight, 0.1, 1000);
+      camera.position.set(0, 7.1, 12.4);
+      camera.lookAt(pieTarget);
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(el.clientWidth, el.clientHeight);
+      el.appendChild(renderer.domElement);
+      raycaster = new THREE.Raycaster();
+      pointer = new THREE.Vector2();
+      scene.add(new THREE.AmbientLight(0xffffff, 1.65));
+      const light = new THREE.DirectionalLight(0x00f0ff, 2.4);
+      light.position.set(6, 8, 8);
+      scene.add(light);
+      const orange = new THREE.DirectionalLight(0xff6b35, 1.1);
+      orange.position.set(-6, 5, -4);
+      scene.add(orange);
+      const floor = new THREE.Mesh(
+        new THREE.CircleGeometry(3.85, 96),
+        new THREE.MeshBasicMaterial({ color: 0x00f0ff, transparent: true, opacity: 0.055, side: THREE.DoubleSide })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.position.y = -0.52;
+      scene.add(floor);
+      pieGroup = new THREE.Group();
+      pieGroup.position.y = 1.02;
+      pieGroup.rotation.x = -0.28;
+      scene.add(pieGroup);
+      let dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+      el.addEventListener("pointerdown", e => { dragging = true; lastX = downX = e.clientX; lastY = downY = e.clientY; el.setPointerCapture(e.pointerId); });
+      el.addEventListener("pointermove", e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        pieGroup.rotation.y += dx * .008;
+        pieGroup.rotation.x = Math.max(-.68, Math.min(.45, pieGroup.rotation.x + dy * .006));
+        lastX = e.clientX; lastY = e.clientY;
+      });
+      el.addEventListener("pointerup", e => {
+        const moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
+        dragging = false;
+        if (moved < 3) pickPieSlice(e, el);
+      });
+      el.addEventListener("wheel", e => {
+        e.preventDefault();
+        camera.position.z = Math.max(6.8, Math.min(13, camera.position.z + e.deltaY * .006));
+        camera.lookAt(pieTarget);
+      }, { passive: false });
+      update3dPie();
+      function animate() {
+        requestAnimationFrame(animate);
+        if (autoRotate && !dragging) pieGroup.rotation.y += .0028;
+        pieGroup.children.forEach(mesh => {
+          if (!mesh.userData?.target) return;
+          mesh.position.lerp(mesh.userData.target, .09);
+          mesh.material.opacity += (mesh.userData.targetOpacity - mesh.material.opacity) * .09;
+          mesh.material.emissiveIntensity += (mesh.userData.targetEmissive - mesh.material.emissiveIntensity) * .09;
+        });
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    function pickPieSlice(event, el) {
+      if (!raycaster || !camera || !pieGroup) return;
+      const rect = el.getBoundingClientRect();
+      pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(pieGroup.children, false)[0];
+      if (hit?.object?.userData?.key) selectCategory(hit.object.userData.key);
+    }
+
+    function makeWedge(innerR, outerR, height, start, end, color, opacity) {
+      const shape = new THREE.Shape();
+      const steps = 48;
+      for (let i = 0; i <= steps; i++) {
+        const t = start + (end - start) * i / steps;
+        const x = Math.cos(t) * outerR, y = Math.sin(t) * outerR;
+        if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const t = start + (end - start) * i / steps;
+        shape.lineTo(Math.cos(t) * innerR, Math.sin(t) * innerR);
+      }
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: true, bevelThickness: .045, bevelSize: .035, bevelSegments: 2 });
+      geo.rotateX(Math.PI / 2);
+      geo.translate(0, -height / 2, 0);
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: opacity > .8 ? .22 : .04,
+        roughness: .42,
+        metalness: .18,
+        transparent: true,
+        opacity
+      });
+      return new THREE.Mesh(geo, mat);
+    }
+
+    function update3dPie() {
+      if (!pieGroup) return;
+      while (pieGroup.children.length) pieGroup.remove(pieGroup.children[0]);
+      const d = data[currentView].consumption.map(withColor);
+      const total = d.reduce((a,b) => a + b.value, 0);
+      let angle = -Math.PI / 2;
+      d.forEach(c => {
+        const span = Math.PI * 2 * c.value / total;
+        const active = !selectedKey || selectedKey === c.key;
+        const mid = angle + span / 2;
+        const mesh = makeWedge(0.72, 3.18, .54 + c.share / 30, angle, angle + span - .012, new THREE.Color(c.color), active ? .96 : .18);
+        const explode = pieExploded || selectedKey === c.key ? 0.38 : 0;
+        mesh.userData = {
+          key: c.key,
+          name: c.name,
+          target: new THREE.Vector3(Math.cos(mid) * explode, selectedKey === c.key ? 0.34 : 0, Math.sin(mid) * explode),
+          targetOpacity: active ? .98 : .14,
+          targetEmissive: selectedKey === c.key ? .48 : active ? .22 : .035
+        };
+        mesh.position.copy(mesh.userData.target);
+        pieGroup.add(mesh);
+        angle += span;
+      });
+      updatePieReadout();
+    }
+
+    function resize3d() {
+      const el = document.getElementById("pie3d");
+      if (!renderer || !camera || !el.clientWidth) return;
+      camera.aspect = el.clientWidth / el.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(el.clientWidth, el.clientHeight);
+      camera.lookAt(pieTarget);
+    }
+
+    function updatePieReadout() {
+      const title = document.getElementById("pieReadoutTitle");
+      const text = document.getElementById("pieReadoutText");
+      if (!title || !text) return;
+      const c = selectedKey ? byKey(data[currentView].consumption, selectedKey) : null;
+      title.textContent = c ? `${c.name} · ${data[currentView].label}` : `${data[currentView].label}全部类别`;
+      text.textContent = c
+        ? `${fmt(c.value)} 元，占消费 ${pct(c.share)}，同比增长 ${pct(c.growth)}。已同步高亮所有图表。`
+        : `总消费支出 ${fmt(data[currentView].spending)} 元。拖拽旋转，点击扇区或轨道节点可聚焦。`;
+    }
+
+    function reset3dCamera() {
+      if (!camera || !pieGroup) return;
+      camera.position.set(0, 7.1, 12.4);
+      camera.lookAt(pieTarget);
+      pieGroup.position.y = 1.02;
+      pieGroup.rotation.set(-0.28, 0, 0);
+    }
+
+    initCharts();
+    setupStorySteps();
+    updateAll();
+    init3dPie();
+    revealOnScroll();
+    animateCounts();
+    particleBackground();
+  </script>
+</body>
+</html>
